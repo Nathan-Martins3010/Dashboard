@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Climática</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="Dashboard1.css">
+
+</head>
+<body>
+
+    <h1>Dashboard Climática</h1>
+
+    <div class="container">
+
+        Gráfico 1 
+        <div class="card">
+            <canvas id="graficoLinha"></canvas>
+        </div>
+
+         Gráfico 2 
+        <div class="card">
+            <canvas id="graficoBarra"></canvas>
+        </div>
+
+    </div>
+
+    <script>
+        // GRÁFICO DE LINHA
+        const ctxLinha = document.getElementById('graficoLinha');
+
+        new Chart(ctxLinha, {
+            type: 'line',
+            data: {
+                labels: ['12:00', '13:00', '14:00', '15:00', '16:00', '17:00'],
+                datasets: [
+                    {
+                        label: 'Temperatura',
+                        data: [30, 29, 28, 25, 22, 23],
+                        borderColor: '#ff6384',
+                        backgroundColor: '#ff6384',
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Umidade',
+                        data: [80, 82, 80, 85, 85, 83],
+                        borderColor: '#36a2eb',
+                        backgroundColor: '#36a2eb',
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    }
+                }
+            }
+        });
+
+
+        // GRÁFICO DE BARRAS
+        const ctxBarra = document.getElementById('graficoBarra');
+
+        new Chart(ctxBarra, {
+            type: 'bar',
+            data: {
+                labels: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho'],
+                datasets: [
+                    {
+                        label: 'Temperatura Média',
+                        data: [22, 24, 27, 23, 20, 18],
+                        backgroundColor: '#ff6384'
+                    },
+                    {
+                        label: 'Umidade Média',
+                        data: [90, 89, 92, 86, 88, 81],
+                        backgroundColor: '#36a2eb'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    }
+                }
+            }
+        });
+
+    </script>
+
+</body>
+</html>
